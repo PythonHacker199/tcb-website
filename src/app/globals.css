@@ -436,7 +436,7 @@ body {
     radial-gradient(1.5px 1.5px at 84% 62%, rgb(255 255 255 / 0.6), transparent),
     radial-gradient(1px 1px at 34% 78%, rgb(255 255 255 / 0.45), transparent),
     radial-gradient(1px 1px at 52% 46%, rgb(255 255 255 / 0.35), transparent),
-    radial-gradient(1.5px 1.5px at 22% 58%, color-mix(in srgb, var(--color-accent) 70%, transparent), transparent);
+    radial-gradient(1.5px 1.5px at 22% 58%, rgb(255 236 214 / 0.55), transparent);
   background-size: 420px 420px;
 }
 

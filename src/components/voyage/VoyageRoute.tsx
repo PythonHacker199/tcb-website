@@ -16,11 +16,12 @@ import {
 } from "@/lib/voyage";
 import IslandNavigation from "./IslandNavigation";
 import Starship from "./Starship";
+import PlanetGlyph, { ROUTE_GLYPHS } from "../universe/PlanetGlyph";
 
 /** Ship sprite on the route: the viewBox is 122 × 60 with the ship's centre at (82, 30). */
 const SHIP_SCALE = 0.76;
 
-/** One planet of the route: a small world with an orbit ring and a beacon that lights up as the ship approaches. */
+/** One planet of the route: a small realistic world (the same one the 3D universe shows for that section) and a beacon that lights up as the ship approaches. */
 function DigitalIsland({
   index,
   name,
@@ -40,7 +41,6 @@ function DigitalIsland({
       : side === "right"
         ? "right-full top-1/2 mr-1 -translate-y-1/2"
         : "left-1/2 top-full mt-1 -translate-x-1/2";
-  const id = `planet-${index}`;
   return (
     <button
       ref={setRef}
@@ -52,24 +52,13 @@ function DigitalIsland({
       aria-label={`Fly to ${name}`}
     >
       <svg viewBox="0 0 64 64" className="h-14 w-14 overflow-visible" aria-hidden>
-        <defs>
-          <radialGradient id={id} cx="0.36" cy="0.32" r="0.75">
-            <stop offset="0" stopColor="var(--color-accent)" />
-            <stop offset="0.55" stopColor="var(--color-azure-2)" />
-            <stop offset="1" stopColor="var(--color-canvas)" />
-          </radialGradient>
-        </defs>
-        <circle cx="32" cy="32" r="22" className="voyage-island-glow fill-accent/25" />
-        {/* back half of the orbit ring, the planet, then the front half */}
-        <path d="M6 33 A26 7 -14 0 1 58 31" className="fill-none stroke-accent/35" strokeWidth="1.2" />
-        <circle cx="32" cy="32" r="14" fill={`url(#${id})`} className="stroke-accent/60" strokeWidth="0.8" />
-        <path d="M21 27 Q32 24 43 28 M19 34 Q32 31 45 35" className="fill-none stroke-ink/15" strokeWidth="0.8" />
-        <path d="M6 33 A26 7 -14 0 0 58 31" className="fill-none stroke-accent/80" strokeWidth="1.3" />
+        <circle cx="32" cy="32" r="21" className="voyage-island-glow fill-ink/10" />
+        <PlanetGlyph kind={ROUTE_GLYPHS[index] ?? "moon"} cx={32} cy={32} r={14} />
         {/* beacon */}
         <circle cx="53" cy="16" r="6.5" className="voyage-beacon-halo fill-highlight/25" />
         <circle cx="53" cy="16" r="2.8" className="voyage-beacon fill-highlight" />
       </svg>
-      <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[9px] font-semibold text-ink/80">
+      <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[9px] font-semibold text-white/90 [text-shadow:0_0_3px_#000,0_0_6px_#000]">
         {String(index).padStart(2, "0")}
       </span>
       <span

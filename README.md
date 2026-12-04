@@ -8,9 +8,9 @@ The 3D website of The CodeBreakers (TCB) club, with Byte, our mascot, as the gui
 
 - **Intro loader** drawn in code: a tour of the club's teams that ends with Byte waving.
 - **Hero** with a 3D Byte that follows your pointer (click him).
-- **The universe**: one continuous WebGL space scene sits behind the whole page. Scrolling flies the camera forward past a starfield, a nebula and a data grid, with one planet per section (Launch Pad, Community Planet, Tech Constellation, Events Grand Prix, Archive Nebula, Hall of Stars, Crew Station, Mission Control). Scrolling faster warps the stars, and the scene follows the light/ink theme. Under reduced motion it only redraws on scroll.
+- **The universe**: one continuous WebGL space scene sits behind the whole page, drawn to look like real space rather than neon: a Milky Way with dust lanes, faint nebulae, true-colour stars, meteors and tumbling asteroids. Scrolling flies the camera past one real-looking world per section (Earth and its Moon, Mars, Saturn, a cratered moon, Jupiter, Neptune, Venus and Earth again as home), all procedural and lit by one sun, with drifting clouds, flowing gas bands and orbiting moons. Under reduced motion it only redraws on scroll.
 - **Byte's starship**: on wide screens it flies a single route down the page margins, stopping at one planet per section. On narrower screens it rides a slim rail on the right edge. A pill at the bottom shows the current planet and jumps between them.
-- **Tech Constellation**: the eight domains as small planets; click one to land and see its stack.
+- **Tech Constellation**: the eight domains as small realistic planets; click one to land and see its stack.
 - **Events Grand Prix**: Byte parks the starship, takes the wheel of an F1 car and drives a 3D lap, with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview, click to jump to it.
 - **History**, **Leaderboard** and **Team** sections, a `Ctrl K` command palette, and two themes (Teal and Ink + gold).
 - **Admin panel** at `/admin` for editing members, events, achievements and photos.

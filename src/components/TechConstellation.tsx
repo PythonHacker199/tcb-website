@@ -7,50 +7,26 @@ import { scrollToId } from "@/lib/scroll";
 import { DomainIcon, IconArrow, IconClose } from "./ui/Icons";
 import Reveal, { spot } from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
+import PlanetGlyph, { DOMAIN_GLYPHS } from "./universe/PlanetGlyph";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * A small world for one domain. Tech domains are ringed planets with a circuit lattice, non-tech
- * domains smooth planets with a moon; the domain's icon hovers above as a hologram. Gradients
- * use the theme tokens, so both themes work.
+ * A small world for one domain: a realistic planet (each domain its own: Earth, Saturn, Neptune
+ * and so on), with the domain's icon hovering above as a hologram.
  */
 function Isle({ d, big = false }: { d: Domain; big?: boolean }) {
-  const tech = d.kind === "tech";
-  const gid = `planet-${d.icon}-${big ? "big" : "card"}`;
   return (
     <div className={`relative mx-auto ${big ? "h-44 w-64" : "h-32 w-48"}`}>
       <svg viewBox="0 0 160 110" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-        <defs>
-          <radialGradient id={gid} cx="0.34" cy="0.3" r="0.8">
-            <stop offset="0" stopColor={tech ? "var(--color-accent)" : "var(--color-gold)"} />
-            <stop offset="0.5" stopColor="var(--color-azure-2)" />
-            <stop offset="1" stopColor="var(--color-canvas)" />
-          </radialGradient>
-        </defs>
-        {/* glow + signal pulse */}
-        <circle cx="80" cy="74" r="40" className="fill-accent/10 transition-opacity duration-500 group-hover:fill-accent/20" />
-        <circle cx="80" cy="74" r="34" className="voyage-ripple fill-none stroke-accent/25" strokeWidth="1" />
+        {/* soft halo + signal pulse */}
+        <circle cx="80" cy="74" r="38" className="fill-ink/[0.04] transition-opacity duration-500 group-hover:fill-ink/[0.08]" />
+        <circle cx="80" cy="74" r="34" className="voyage-ripple fill-none stroke-ink/15" strokeWidth="1" />
         {/* light beam from the planet to the hologram */}
-        <path d="M70 52 L58 22 H102 L90 52 Z" className="fill-accent/[0.07] transition-opacity duration-500 group-hover:fill-accent/[0.14]" />
-        {tech && <path d="M36 80 A46 12 -12 0 1 124 68" className="fill-none stroke-accent/35" strokeWidth="2.5" />}
-        <g className="origin-[80px_74px] transition-transform duration-700 group-hover:rotate-[18deg]">
-          <circle cx="80" cy="74" r="25" fill={`url(#${gid})`} className="stroke-accent/50" strokeWidth="1" />
-          {tech ? (
-            <path
-              d="M58 66 Q80 60 102 66 M56 76 Q80 71 104 76 M60 85 Q80 81 100 85 M80 49 Q72 74 80 99 M80 49 Q90 74 80 99"
-              className="fill-none stroke-ink/15"
-              strokeWidth="0.9"
-            />
-          ) : (
-            <path d="M60 68 Q72 62 86 66 T104 70 M58 80 Q74 76 90 80 T102 82" className="fill-none stroke-ink/15" strokeWidth="1.2" />
-          )}
+        <path d="M70 52 L58 22 H102 L90 52 Z" className="fill-accent/[0.05] transition-opacity duration-500 group-hover:fill-accent/[0.1]" />
+        <g className="origin-[80px_74px] transition-transform duration-700 group-hover:scale-[1.06]">
+          <PlanetGlyph kind={DOMAIN_GLYPHS[domains.indexOf(d)] ?? "moon"} cx={80} cy={74} r={24} />
         </g>
-        {tech ? (
-          <path d="M36 80 A46 12 -12 0 0 124 68" className="fill-none stroke-accent/80" strokeWidth="2.5" />
-        ) : (
-          <circle cx="116" cy="58" r="4.5" className="fill-gold/90 transition-transform duration-700 group-hover:-translate-y-1" />
-        )}
         {/* hologram disc */}
         <ellipse
           cx="80"
