@@ -8,9 +8,10 @@ The 3D website of The CodeBreakers (TCB) club, with Byte, our mascot, as the gui
 
 - **Intro loader** drawn in code: a tour of the club's teams that ends with Byte waving.
 - **Hero** with a 3D Byte that follows your pointer (click him).
-- **The voyage**: the whole page is one ocean. On wide screens Byte's ship sails a single route down the page margins as you scroll, docking at one island per section (Launch Port, Community, Tech Archipelago, Events, History Archive, Treasure Island, The Crew, Final Harbor). On narrower screens the same ship rides a slim rail on the right edge. A pill at the bottom shows the current island and jumps between them.
-- **Tech Archipelago**: the eight domains as small islands; click one to step ashore and see its stack.
-- **Events Grand Prix**: Byte swaps the ship for an F1 car and drives a 3D lap, with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview, click to jump to it.
+- **The universe**: one continuous WebGL space scene sits behind the whole page. Scrolling flies the camera forward past a starfield, a nebula and a data grid, with one planet per section (Launch Pad, Community Planet, Tech Constellation, Events Grand Prix, Archive Nebula, Hall of Stars, Crew Station, Mission Control). Scrolling faster warps the stars, and the scene follows the light/ink theme. Under reduced motion it only redraws on scroll.
+- **Byte's starship**: on wide screens it flies a single route down the page margins, stopping at one planet per section. On narrower screens it rides a slim rail on the right edge. A pill at the bottom shows the current planet and jumps between them.
+- **Tech Constellation**: the eight domains as small planets; click one to land and see its stack.
+- **Events Grand Prix**: Byte parks the starship, takes the wheel of an F1 car and drives a 3D lap, with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview, click to jump to it.
 - **History**, **Leaderboard** and **Team** sections, a `Ctrl K` command palette, and two themes (Teal and Ink + gold).
 - **Admin panel** at `/admin` for editing members, events, achievements and photos.
 

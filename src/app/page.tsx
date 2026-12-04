@@ -12,7 +12,7 @@ import Marquee from "@/components/Marquee";
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Team from "@/components/Team";
-import TechArchipelago from "@/components/TechArchipelago";
+import TechConstellation from "@/components/TechConstellation";
 import VoyageRoute from "@/components/voyage/VoyageRoute";
 import { getContent } from "@/lib/content/get";
 
@@ -33,7 +33,7 @@ export default async function Home() {
         <Hero session={session} />
         <Marquee />
         <About stats={settings.stats} />
-        <TechArchipelago />
+        <TechConstellation />
         <RaceTimeline events={events} />
         <History tenures={tenures} />
         <Leaderboard achievements={achievements} members={members} />

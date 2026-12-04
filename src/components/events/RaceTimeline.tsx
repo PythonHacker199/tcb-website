@@ -139,13 +139,13 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
           <div className="mx-auto max-w-7xl">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-gradient-to-r from-transparent to-accent" />
-              <span className="eyebrow">Island 04 · Events Grand Prix</span>
+              <span className="eyebrow">Sector 04 · Events Grand Prix</span>
             </div>
             <h2 className="section-title mt-3 text-4xl text-gradient-soft sm:text-5xl md:text-6xl">
               Every event. <span className="text-gradient">One lap.</span>
             </h2>
             <p className="mt-2 hidden max-w-md text-sm text-muted sm:block">
-              Byte swaps the ship for the race car here. Scroll to drive through every TCB checkpoint since 2024; hover a
+              Byte parks the starship and takes the wheel here. Scroll to drive through every TCB checkpoint since 2024; hover a
               checkpoint below for a preview, click to jump.
             </p>
           </div>

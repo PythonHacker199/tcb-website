@@ -1,7 +1,8 @@
 /**
- * The voyage: one ship sailing one route through the whole page. Each section of the site
- * is an island ("stop"). This file holds the stops and the pure geometry of the route, so
- * the ship, the islands, the route line and the jump control all read the same numbers.
+ * The journey: Byte's starship flies one route through the whole page. Each section of the
+ * site is a planet ("stop"). This file holds the stops, the pure geometry of the flight path
+ * and the live journey state, so the ship, the planets, the route line, the jump control and
+ * the 3D universe behind the page all read the same numbers.
  */
 
 export type Lane = "left" | "right" | "center";
@@ -17,17 +18,25 @@ export type Stop = {
 };
 
 export const STOPS: Stop[] = [
-  { id: "top", name: "Launch Port", short: "Launch", lane: "left" },
-  { id: "about", name: "Community Island", short: "Community", lane: "left" },
-  { id: "domains", name: "Tech Archipelago", short: "Domains", lane: "right" },
+  { id: "top", name: "Launch Pad", short: "Launch", lane: "left" },
+  { id: "about", name: "Community Planet", short: "Community", lane: "left" },
+  { id: "domains", name: "Tech Constellation", short: "Domains", lane: "right" },
   { id: "events", name: "Events Grand Prix", short: "Events", lane: "left" },
-  { id: "history", name: "History Archive", short: "History", lane: "right" },
-  { id: "leaderboard", name: "Treasure Island", short: "Leaderboard", lane: "left" },
-  { id: "team", name: "The Crew", short: "Crew", lane: "right" },
-  { id: "harbor", name: "Final Harbor", short: "Harbor", lane: "center" },
+  { id: "history", name: "Archive Nebula", short: "History", lane: "right" },
+  { id: "leaderboard", name: "Hall of Stars", short: "Leaderboard", lane: "left" },
+  { id: "team", name: "Crew Station", short: "Crew", lane: "right" },
+  { id: "harbor", name: "Mission Control", short: "Contact", lane: "center" },
 ];
 
-/** Viewport width from which the page margins are wide enough to sail in. */
+/**
+ * Live journey state, written every frame by VoyageRoute's loop and read by the 3D universe
+ * (deliberately not React state: it changes every frame).
+ * - f: continuous position along the stops, 0 at the first planet, STOPS.length - 1 at the last
+ * - racing: the Events Grand Prix fills the screen, so the universe can pause
+ */
+export const journey = { f: 0, racing: false };
+
+/** Viewport width from which the page margins are wide enough to fly in. */
 export const ROUTE_MIN_WIDTH = 1340;
 /** Distance of the margin lanes from the viewport edge, px. */
 export const LANE_INSET = 36;

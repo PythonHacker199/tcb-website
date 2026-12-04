@@ -21,7 +21,7 @@
   --color-danger: #e5484d;
 
   /* Voyage roles. Derived from the brand palette above (so both themes follow), never new hues. */
-  --color-ocean: color-mix(in srgb, var(--color-azure) 55%, var(--color-canvas));
+  --color-space: color-mix(in srgb, var(--color-azure) 40%, var(--color-canvas));
   --color-route: var(--color-accent);
   --color-glow: color-mix(in srgb, var(--color-accent) 45%, transparent);
 
@@ -416,71 +416,29 @@ body {
   100% { transform: translateY(-62px) scale(1); opacity: 0; }
 }
 
-/*
- * Digital ocean (in <Backdrop />). Each layer is a solid theme colour cut out by an SVG mask,
- * so the lines follow the active theme. Waves drift by exactly one tile with transforms only,
- * which loops seamlessly and stays on the compositor.
- */
-.ocean-waves {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: calc(100% + 600px);
-  height: 46vh;
-  background-color: var(--color-highlight);
-  opacity: 0.085;
-  -webkit-mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='120'><g fill='none' stroke='black' stroke-width='1.2'><path d='M0 30 Q75 18 150 30 T300 30 T450 30 T600 30'/><path d='M0 70 Q100 56 200 70 T400 70 T600 70'/><path d='M0 104 Q60 96 120 104 T240 104 T360 104 T480 104 T600 104'/></g></svg>"),
-    linear-gradient(to top, #000 10%, transparent);
-  mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='120'><g fill='none' stroke='black' stroke-width='1.2'><path d='M0 30 Q75 18 150 30 T300 30 T450 30 T600 30'/><path d='M0 70 Q100 56 200 70 T400 70 T600 70'/><path d='M0 104 Q60 96 120 104 T240 104 T360 104 T480 104 T600 104'/></g></svg>"),
-    linear-gradient(to top, #000 10%, transparent);
-  -webkit-mask-size: 600px 120px, 100% 100%;
-  mask-size: 600px 120px, 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  animation: ocean-drift 48s linear infinite;
-  will-change: transform;
-}
-.ocean-waves-2 {
-  height: 30vh;
-  opacity: 0.06;
-  -webkit-mask-size: 600px 90px, 100% 100%;
-  mask-size: 600px 90px, 100% 100%;
-  animation-duration: 74s;
-  animation-direction: reverse;
-}
-@keyframes ocean-drift {
-  to { transform: translate3d(-600px, 0, 0); }
-}
-.ocean-circuit {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-highlight);
-  opacity: 0.035;
-  -webkit-mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.1'><path d='M0 40 H60 L80 60 H140 V120'/><path d='M30 240 V180 L50 160 H110'/><path d='M200 0 V50 L220 70 H240'/><path d='M160 240 V200 L180 180 H240'/><path d='M0 130 H40 L60 150 V180'/></g><g fill='black'><circle cx='140' cy='120' r='3'/><circle cx='110' cy='160' r='3'/><circle cx='60' cy='180' r='3'/></g></svg>"),
-    radial-gradient(ellipse 70% 60% at 50% 55%, #000, transparent);
-  mask-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='black' stroke-width='1.1'><path d='M0 40 H60 L80 60 H140 V120'/><path d='M30 240 V180 L50 160 H110'/><path d='M200 0 V50 L220 70 H240'/><path d='M160 240 V200 L180 180 H240'/><path d='M0 130 H40 L60 150 V180'/></g><g fill='black'><circle cx='140' cy='120' r='3'/><circle cx='110' cy='160' r='3'/><circle cx='60' cy='180' r='3'/></g></svg>"),
-    radial-gradient(ellipse 70% 60% at 50% 55%, #000, transparent);
-  -webkit-mask-size: 240px 240px, 100% 100%;
-  mask-size: 240px 240px, 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-/* Voyage ship + islands (see components/voyage). */
+/* Starship + planets of the journey (see components/voyage). Transforms and opacity only. */
 .voyage-ripple { transform-box: fill-box; transform-origin: center; animation: voyage-ripple 3.2s ease-out infinite; }
 .voyage-ripple-2 { animation-delay: 1.6s; }
 @keyframes voyage-ripple { from { transform: scale(0.86); opacity: 0.9; } to { transform: scale(1.4); opacity: 0; } }
-.voyage-wake path { animation: voyage-wake 1.1s linear infinite; }
-@keyframes voyage-wake { to { stroke-dashoffset: -22; } }
-.voyage-sail { transform-box: fill-box; transform-origin: left center; animation: voyage-sail 1.9s ease-in-out infinite alternate; }
-.voyage-sail-2 { animation-delay: -0.9s; }
-@keyframes voyage-sail { from { transform: scaleX(0.82); } to { transform: scaleX(1.12); } }
-.voyage-flag { transform-box: fill-box; transform-origin: right center; animation: voyage-flag 0.5s ease-in-out infinite alternate; }
-@keyframes voyage-flag { from { transform: skewY(-12deg); } to { transform: skewY(12deg); } }
+.voyage-trail path { animation: voyage-trail 0.7s linear infinite; }
+@keyframes voyage-trail { to { stroke-dashoffset: -18; } }
+.voyage-flame { transform-box: fill-box; transform-origin: right center; animation: voyage-flame 0.14s ease-in-out infinite alternate; }
+@keyframes voyage-flame { from { transform: scaleX(0.78); opacity: 0.8; } to { transform: scaleX(1.12); opacity: 1; } }
+.voyage-navlight { animation: voyage-navlight 1.4s steps(1, end) infinite; }
+.voyage-navlight + .voyage-navlight { animation-delay: 0.7s; }
+@keyframes voyage-navlight { 50% { opacity: 0.15; } }
+
+/* The space backdrop's fallback (no WebGL, or before the 3D universe has loaded). */
+.space-fallback {
+  background:
+    radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 68% 14%, rgb(255 255 255 / 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 84% 62%, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1px 1px at 34% 78%, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1px 1px at 52% 46%, rgb(255 255 255 / 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 22% 58%, color-mix(in srgb, var(--color-accent) 70%, transparent), transparent);
+  background-size: 420px 420px;
+}
 
 .voyage-island { opacity: 0.42; scale: 0.84; transition: opacity 0.6s ease, scale 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .voyage-island[data-state="near"],

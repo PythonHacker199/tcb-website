@@ -10,7 +10,7 @@ export default function About({ stats }: { stats: Stat[] }) {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow="Island 02 · Community Island"
+        eyebrow="Sector 02 · Community Planet"
         cmd="whoami"
         title={
           <>

@@ -201,7 +201,7 @@ export default function Leaderboard({ achievements, members }: { achievements: A
   return (
     <section id="leaderboard" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow="Island 06 · Treasure Island"
+        eyebrow="Sector 06 · Hall of Stars"
         cmd="sort --by=wins --desc"
         align="center"
         title={

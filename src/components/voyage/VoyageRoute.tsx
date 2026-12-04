@@ -8,18 +8,19 @@ import {
   STOPS,
   activeStop,
   buildRoute,
+  journey,
   lengthAtY,
   pointAt,
   type Route,
   type StopBox,
 } from "@/lib/voyage";
 import IslandNavigation from "./IslandNavigation";
-import PirateShip from "./PirateShip";
+import Starship from "./Starship";
 
 /** Ship sprite on the route: the viewBox is 122 × 60 with the ship's centre at (82, 30). */
 const SHIP_SCALE = 0.76;
 
-/** One island of the route: a small floating platform with a beacon that lights up as the ship approaches. */
+/** One planet of the route: a small world with an orbit ring and a beacon that lights up as the ship approaches. */
 function DigitalIsland({
   index,
   name,
@@ -39,6 +40,7 @@ function DigitalIsland({
       : side === "right"
         ? "right-full top-1/2 mr-1 -translate-y-1/2"
         : "left-1/2 top-full mt-1 -translate-x-1/2";
+  const id = `planet-${index}`;
   return (
     <button
       ref={setRef}
@@ -47,23 +49,27 @@ function DigitalIsland({
       onClick={onClick}
       data-state="ahead"
       className="voyage-island group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 p-1"
-      aria-label={`Sail to ${name}`}
+      aria-label={`Fly to ${name}`}
     >
-      <svg viewBox="0 0 72 56" className="h-12 w-[62px] overflow-visible" aria-hidden>
-        <ellipse cx="36" cy="40" rx="30" ry="10" className="voyage-island-glow fill-accent/25" />
-        {/* platform side + top */}
-        <path d="M10 33 L10 38 Q36 50 62 38 L62 33 Z" className="fill-surface stroke-accent/40" strokeWidth="0.8" />
-        <ellipse cx="36" cy="33" rx="26" ry="8.5" className="fill-raised stroke-accent/70" strokeWidth="1" />
-        {/* circuit traces on the deck */}
-        <path d="M18 33 H28 L31 30 H40 M44 35 H54" className="fill-none stroke-accent/40" strokeWidth="0.8" />
-        <circle cx="18" cy="33" r="1" className="fill-accent/70" />
-        <circle cx="54" cy="35" r="1" className="fill-accent/70" />
-        {/* beacon tower */}
-        <path d="M33 31 L34.5 14 H37.5 L39 31 Z" className="fill-surface stroke-ink/40" strokeWidth="0.8" />
-        <circle cx="36" cy="12" r="7" className="voyage-beacon-halo fill-highlight/25" />
-        <circle cx="36" cy="12" r="3.2" className="voyage-beacon fill-highlight" />
+      <svg viewBox="0 0 64 64" className="h-14 w-14 overflow-visible" aria-hidden>
+        <defs>
+          <radialGradient id={id} cx="0.36" cy="0.32" r="0.75">
+            <stop offset="0" stopColor="var(--color-accent)" />
+            <stop offset="0.55" stopColor="var(--color-azure-2)" />
+            <stop offset="1" stopColor="var(--color-canvas)" />
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="22" className="voyage-island-glow fill-accent/25" />
+        {/* back half of the orbit ring, the planet, then the front half */}
+        <path d="M6 33 A26 7 -14 0 1 58 31" className="fill-none stroke-accent/35" strokeWidth="1.2" />
+        <circle cx="32" cy="32" r="14" fill={`url(#${id})`} className="stroke-accent/60" strokeWidth="0.8" />
+        <path d="M21 27 Q32 24 43 28 M19 34 Q32 31 45 35" className="fill-none stroke-ink/15" strokeWidth="0.8" />
+        <path d="M6 33 A26 7 -14 0 0 58 31" className="fill-none stroke-accent/80" strokeWidth="1.3" />
+        {/* beacon */}
+        <circle cx="53" cy="16" r="6.5" className="voyage-beacon-halo fill-highlight/25" />
+        <circle cx="53" cy="16" r="2.8" className="voyage-beacon fill-highlight" />
       </svg>
-      <span className="pointer-events-none absolute left-1/2 top-[64%] -translate-x-1/2 font-mono text-[9px] font-semibold text-ink/70">
+      <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[9px] font-semibold text-ink/80">
         {String(index).padStart(2, "0")}
       </span>
       <span
@@ -76,10 +82,10 @@ function DigitalIsland({
 }
 
 /**
- * The voyage controller. One loop reads the scroll position and drives everything that
- * depends on it: the ship on the route (wide screens), the lit part of the route, the island
- * beacons, the compact island navigation and the vertical rail used on smaller screens. One
- * route, one ship, one source of progress.
+ * The journey controller. One loop reads the scroll position and drives everything that
+ * depends on it: the starship on the flight path (wide screens), the lit part of the path, the
+ * planet beacons, the compact planet navigation, the vertical rail used on smaller screens and
+ * the shared `journey` state the 3D universe flies by. One route, one ship, one source of progress.
  */
 export default function VoyageRoute() {
   const [route, setRoute] = useState<Route | null>(null);
@@ -179,6 +185,7 @@ export default function VoyageRoute() {
           const span = Math.max(ys[idx + 1] - ys[idx], 1);
           f = (idx + Math.min(1, Math.max(0, (reading - ys[idx]) / span))) / (n - 1);
         }
+        journey.f = f * (n - 1);
         if (railShip.current) railShip.current.style.top = `${(f * 100).toFixed(2)}%`;
         if (railFill.current) railFill.current.style.transform = `scaleY(${f.toFixed(4)})`;
         if (pillFill.current) pillFill.current.style.transform = `scaleX(${f.toFixed(4)})`;
@@ -192,11 +199,12 @@ export default function VoyageRoute() {
         lastShow = show;
         setShowNav(show);
       }
-      // In the Events Grand Prix Byte drives the race car, so the ship docks out of sight
+      // In the Events Grand Prix Byte drives the race car, so the starship parks out of sight
       // until the lap is over (one Byte vehicle on screen at a time).
       const racing = ev ? ev.top < vh * 0.35 && ev.bottom > vh * 0.65 : false;
       if (racing !== lastRacing) {
         lastRacing = racing;
+        journey.racing = racing;
         const o = racing ? "0" : "1";
         if (ship.current) ship.current.style.opacity = o;
         if (railShip.current) railShip.current.style.opacity = o;
@@ -228,7 +236,7 @@ export default function VoyageRoute() {
           revealInner.current.style.transform = `translate3d(0, ${(h - p.y).toFixed(1)}px, 0)`;
         }
 
-        // Island beacons: dim ahead, glowing as the ship approaches, lit once reached.
+        // Planet beacons: dim ahead, glowing as the ship approaches, lit once reached.
         for (let i = 0; i < r.islands.length; i++) {
           const el = islandEls.current[i];
           if (!el) continue;
@@ -261,7 +269,7 @@ export default function VoyageRoute() {
             <path d={route.d} fill="none" className="stroke-accent/[0.07]" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
             <path d={route.d} fill="none" className="stroke-accent/30" strokeWidth={1.6} strokeDasharray="1.5 9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {/* the sailed part, solid; revealed up to the ship */}
+          {/* the flown part, solid; revealed up to the ship */}
           <div ref={revealOuter} className="absolute left-0 top-0 w-full overflow-hidden will-change-transform" style={{ height: size.h }}>
             <div ref={revealInner} className="absolute left-0 top-0 w-full will-change-transform" style={{ height: size.h }}>
               <svg className="absolute left-0 top-0" width={size.w} height={size.h} aria-hidden>
@@ -291,7 +299,7 @@ export default function VoyageRoute() {
               className="absolute drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)]"
               style={{ left: -82 * SHIP_SCALE, top: -30 * SHIP_SCALE, width: 122 * SHIP_SCALE, height: 60 * SHIP_SCALE }}
             >
-              <PirateShip className="h-full w-full" />
+              <Starship className="h-full w-full" />
             </div>
           </div>
         </div>

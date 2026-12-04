@@ -12,14 +12,14 @@ const socials = [
 export default function Footer({ session }: { session: string }) {
   return (
     <footer className="relative mt-10 overflow-hidden">
-      {/* Final Harbor: the voyage ends at the call to action */}
+      {/* Mission Control: the journey ends at the call to action */}
       <div aria-hidden className="pointer-events-none mx-auto mb-10 h-px max-w-5xl bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div id="harbor" className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="glass-strong ring-gradient relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 md:py-20">
             <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-24 -right-10 h-80 w-80 rounded-full bg-azure-2/25 blur-3xl" />
-            {/* harbour lights: slow ripples rising from the dock below the card */}
+            {/* signal rings: slow pulses rising from the dock below the card */}
             <svg aria-hidden viewBox="0 0 400 120" className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto h-28 w-full max-w-3xl">
               {[0, 1, 2].map((i) => (
                 <ellipse
@@ -34,7 +34,7 @@ export default function Footer({ session }: { session: string }) {
                 />
               ))}
             </svg>
-            <span className="eyebrow">Island 08 · Final Harbor</span>
+            <span className="eyebrow">Sector 08 · Mission Control</span>
             <span className="chip ml-2 hidden sm:inline-flex">$ git checkout -b you</span>
             <TorchTitle className="section-title mx-auto mt-4 max-w-3xl text-4xl sm:text-6xl">
               Ready to break some <span className="text-gradient">code?</span>

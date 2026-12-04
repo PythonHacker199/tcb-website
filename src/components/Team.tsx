@@ -212,7 +212,7 @@ export default function Team({
   return (
     <section id="team" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow={isCurrent ? `Island 07 · The Crew · ${session}` : `Island 07 · Alumni · ${session}`}
+        eyebrow={isCurrent ? `Sector 07 · Crew Station · ${session}` : `Sector 07 · Alumni · ${session}`}
         cmd="ls ./team --all-sessions"
         title={
           <>

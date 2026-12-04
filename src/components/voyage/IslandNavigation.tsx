@@ -4,16 +4,16 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { STOPS } from "@/lib/voyage";
 import { IconChevron } from "../ui/Icons";
-import PirateShip from "./PirateShip";
+import Starship from "./Starship";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Compact voyage controls, driven by VoyageRoute's loop:
- * - a pill at the bottom of the screen with the current island, journey progress, previous /
- *   next and a list to jump to any island;
- * - on screens too narrow for the margin route, a slim vertical rail on the right edge where
- *   the (same, single) ship sails between island checkpoints.
+ * Compact journey controls, driven by VoyageRoute's loop:
+ * - a pill at the bottom of the screen with the current planet, journey progress, previous /
+ *   next and a list to jump to any planet;
+ * - on screens too narrow for the margin flight path, a slim vertical rail on the right edge where
+ *   the (same, single) starship flies between planet checkpoints.
  */
 export default function IslandNavigation({
   active,
@@ -76,7 +76,7 @@ export default function IslandNavigation({
               onClick={() => go(i)}
               className="pointer-events-auto absolute left-1/2 grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center"
               style={{ top: `${(i / last) * 100}%` }}
-              aria-label={`Sail to ${s.name}`}
+              aria-label={`Fly to ${s.name}`}
             >
               <span
                 className={`block rounded-full border transition-all duration-300 ${
@@ -89,7 +89,7 @@ export default function IslandNavigation({
           ))}
           <div ref={railShip} className="absolute left-1/2 top-0 transition-opacity duration-500 h-9 w-[18px] -translate-x-1/2 -translate-y-1/2">
             <div className="absolute left-1/2 top-1/2 h-[18px] w-[37px] -translate-x-1/2 -translate-y-1/2 rotate-90">
-              <PirateShip className="h-full w-full drop-shadow-[0_2px_4px_rgb(0_0_0/0.6)]" wake={false} />
+              <Starship className="h-full w-full drop-shadow-[0_2px_4px_rgb(0_0_0/0.6)]" trail={false} />
             </div>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function IslandNavigation({
           <motion.nav
             ref={box}
             key="islands"
-            aria-label="Voyage: jump between islands"
+            aria-label="Journey: jump between planets"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
@@ -142,7 +142,7 @@ export default function IslandNavigation({
                 type="button"
                 onClick={() => go(active - 1)}
                 disabled={active === 0}
-                aria-label="Previous island"
+                aria-label="Previous planet"
                 className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-white/[0.07] hover:text-ink disabled:opacity-30"
               >
                 <IconChevron dir="left" />
@@ -151,7 +151,7 @@ export default function IslandNavigation({
                 type="button"
                 onClick={() => setOpen((o) => !o)}
                 aria-expanded={open}
-                aria-label={`Island ${active + 1} of ${STOPS.length}: ${STOPS[active].name}. Show all islands`}
+                aria-label={`Planet ${active + 1} of ${STOPS.length}: ${STOPS[active].name}. Show all planets`}
                 className="flex min-w-0 items-center gap-3 rounded-full px-3 py-1.5 transition-colors hover:bg-white/[0.07]"
               >
                 <span className="font-mono text-[11px] tabular-nums text-subtle">
@@ -172,7 +172,7 @@ export default function IslandNavigation({
                 type="button"
                 onClick={() => go(active + 1)}
                 disabled={active === last}
-                aria-label="Next island"
+                aria-label="Next planet"
                 className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-white/[0.07] hover:text-ink disabled:opacity-30"
               >
                 <IconChevron />
