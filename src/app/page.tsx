@@ -5,7 +5,6 @@ import RaceTimeline from "@/components/events/RaceTimeline";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import History from "@/components/History";
-import Leaderboard from "@/components/Leaderboard";
 import Loader from "@/components/Loader";
 import Magnetic from "@/components/Magnetic";
 import Marquee from "@/components/Marquee";
@@ -38,7 +37,6 @@ export default async function Home() {
         <TechConstellation />
         <RaceTimeline events={events} />
         <History tenures={tenures} />
-        <Leaderboard achievements={achievements} members={members} />
         <Team members={members} achievements={achievements} currentSession={session} />
       </main>
       <Footer session={session} />

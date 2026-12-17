@@ -20,7 +20,7 @@ const glow = (hex: string, k = 2) => new THREE.MeshBasicMaterial({ color: new TH
 
 /** Pill-shaped text label drawn to a canvas, used as a camera-facing sprite. */
 function makeLabel(index: string, title: string, year: string, color: string) {
-  const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-space-grotesk").trim() || "monospace";
+  const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-jakarta").trim() || "monospace";
   const c = document.createElement("canvas");
   const g = c.getContext("2d")!;
   const font = `600 44px ${fam}, monospace`;

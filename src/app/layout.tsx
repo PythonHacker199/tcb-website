@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Space_Grotesk, Syne } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-/** Display: Syne 800 for headlines. */
-const syne = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["600", "700", "800"] });
-/** Body copy. */
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
-/** Interface: labels, numbers, navigation. */
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+/** Plus Jakarta Sans for everything: headlines (800), body copy and interface labels. */
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${manrope.variable} ${spaceGrotesk.variable} antialiased`}
+      className={`${jakarta.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

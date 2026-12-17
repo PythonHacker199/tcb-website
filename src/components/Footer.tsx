@@ -34,7 +34,7 @@ export default function Footer({ session }: { session: string }) {
                 />
               ))}
             </svg>
-            <span className="eyebrow">Scene 09 · Final Harbor</span>
+            <span className="eyebrow">Scene 08 · Final Harbor</span>
             <span className="chip ml-2 hidden sm:inline-flex">$ git checkout -b you</span>
             <TorchTitle className="section-title mx-auto mt-4 max-w-3xl text-4xl sm:text-6xl">
               Ready to break some <span className="text-gradient">code?</span>

@@ -1,7 +1,7 @@
 import TorchTitle from "./TorchTitle";
 
 /**
- * EditorialSection: the heading every scene of the Digital Odyssey opens with, so all nine read
+ * EditorialSection: the heading every scene of the Digital Odyssey opens with, so all eight read
  * as one editorial system. A rule, the scene label ("Scene 03"), the scene name, the title on a
  * masked line and an optional standfirst. Its entrance is a GSAP timeline owned by
  * VoyageController (.ed-* classes), played once; with reduced motion it is simply there.

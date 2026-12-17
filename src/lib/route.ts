@@ -5,7 +5,7 @@
  * staggered horizontal zones, joined into one S:
  *   zone 1 (left → right): Awakening, the Voyage, Community Harbor
  *   zone 2 (right → left): Technology Citadel, Event Harbor
- *   zone 3 (left → right): Living Archive, Hall of Stars, the Council, Final Harbor
+ *   zone 3 (left → right): Living Archive, the Council, Final Harbor
  *
  * The same geometry draws the chart in the navigation, the glowing pathway on the water and the
  * path the 3D ship sails, so the three can never disagree. Everything here is pure maths (no DOM),
@@ -29,13 +29,12 @@ const SEGS: Seg[] = [
   [[520, 326], [430, 360], [300, 345]], // 5 → Event Harbor
   [[200, 333], [70, 330], [45, 420]], // 6 bend down the west side
   [[25, 490], [110, 535], [230, 540]], // 7 → Living Archive
-  [[330, 544], [390, 515], [470, 520]], // 8 → Hall of Stars
-  [[560, 526], [610, 540], [690, 535]], // 9 → the Council
-  [[780, 530], [830, 545], [920, 560]], // 10 → Final Harbor
+  [[380, 546], [540, 520], [690, 535]], // 8 → the Council
+  [[780, 530], [830, 545], [920, 560]], // 9 → Final Harbor
 ];
 
 /** For each destination, the index of the segment it sits at the end of (-1 = the start). */
-const STOP_SEG = [-1, 0, 1, 4, 5, 7, 8, 9, 10];
+const STOP_SEG = [-1, 0, 1, 4, 5, 7, 8, 9];
 
 /** SVG path data for the whole route, in chart coordinates. */
 export const ROUTE_D = (() => {

@@ -5,7 +5,7 @@ import { STOPS } from "@/lib/voyage";
 
 /**
  * The vertical journey on phones and tablets (below 1100px): a slim rail on the right edge with
- * the nine destinations as checkpoints and a marker that travels down it with the ship. The 3D
+ * the eight destinations as checkpoints and a marker that travels down it with the ship. The 3D
  * world on these screens is the light version (see PersistentWorld) and there is no
  * scroll-jacking: the rail only reports and jumps.
  */

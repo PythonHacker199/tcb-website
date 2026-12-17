@@ -19,14 +19,15 @@ export const site = {
   hoodieYears: ["2K23", "2K24", "2K25", "2K26"],
 };
 
-export const nav = [
+/** Section links on the home page; an entry with href links to its own page instead. */
+export const nav: { id: string; label: string; href?: string }[] = [
   { id: "about", label: "About" },
+  { id: "story", label: "Our story", href: "/about" },
   { id: "domains", label: "Domains" },
   { id: "events", label: "Events" },
   { id: "history", label: "History" },
-  { id: "leaderboard", label: "Leaderboard" },
   { id: "team", label: "Team" },
-] as const;
+];
 
 export type Domain = {
   title: string;

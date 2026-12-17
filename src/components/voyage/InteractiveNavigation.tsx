@@ -35,7 +35,7 @@ export function useActiveStop() {
 }
 
 /**
- * The sea chart: the same S-route the ship sails, its three zones and nine destinations, with an
+ * The sea chart: the same S-route the ship sails, its three zones and eight destinations, with an
  * arrow marking where the ship is. Destinations are buttons when `onJump` is given.
  */
 export function VoyageChart({

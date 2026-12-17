@@ -60,7 +60,7 @@ export default function Nav() {
           {nav.map((n) => (
             <li key={n.id}>
               <a
-                href={`#${n.id}`}
+                href={n.href ?? `#${n.id}`}
                 className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${
                   active === n.id ? "text-ink" : "text-muted hover:text-ink"
                 }`}
@@ -137,12 +137,12 @@ export default function Nav() {
             {nav.map((n) => (
               <a
                 key={n.id}
-                href={`#${n.id}`}
+                href={n.href ?? `#${n.id}`}
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-medium hover:bg-white/5"
               >
                 {n.label}
-                <span className="font-mono text-xs text-subtle">#{n.id}</span>
+                <span className="font-mono text-xs text-subtle">{n.href ?? `#${n.id}`}</span>
               </a>
             ))}
             <ThemeToggle

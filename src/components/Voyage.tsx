@@ -22,7 +22,7 @@ export default function Voyage() {
           cmd="cat ./route"
           title={
             <>
-              One ship. <span className="text-gradient">Nine harbours.</span>
+              One ship. <span className="text-gradient">Eight harbours.</span>
             </>
           }
           sub="Scroll and the ship sails this route: across the open ocean, through the gates of the citadel and into its inner halls. Tap any destination on the chart to sail straight there."

@@ -3,7 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { journey } from "@/lib/voyage";
+import { STOPS, journey } from "@/lib/voyage";
 import { CITADEL, ISLANDS, live, worldAt } from "./shared";
 
 /**
@@ -22,7 +22,8 @@ import { CITADEL, ISLANDS, live, worldAt } from "./shared";
 /** Where each domain tower stands around the keep (matches CitadelEnvironment). */
 const towerAngle = (i: number) => (i / 8) * Math.PI * 2 - Math.PI / 2 + Math.PI / 8;
 /** The side of the citadel facing the Council's mooring, where the tour starts. */
-const HOME = Math.atan2(ISLANDS[7].z - CITADEL.z, ISLANDS[7].x - CITADEL.x);
+const COUNCIL = ISLANDS[STOPS.findIndex((s) => s.id === "team")];
+const HOME = Math.atan2(COUNCIL.z - CITADEL.z, COUNCIL.x - CITADEL.x);
 
 /** Camera angle, distance, height and look height for a set of lit citadel parts. */
 function councilShot(lights: number) {

@@ -28,9 +28,8 @@ export const STOPS: Stop[] = [
   { id: "domains", scene: "04", name: "Technology Citadel", short: "Domains", zone: 1, lane: "right" },
   { id: "events", scene: "05", name: "Event Harbor", short: "Events", zone: 1, lane: "left" },
   { id: "history", scene: "06", name: "Living Archive", short: "Archive", zone: 2, lane: "right" },
-  { id: "leaderboard", scene: "07", name: "Hall of Stars", short: "Leaderboard", zone: 2, lane: "left" },
-  { id: "team", scene: "08", name: "The Council", short: "Council", zone: 2, lane: "right" },
-  { id: "harbor", scene: "09", name: "Final Harbor", short: "Harbor", zone: 2, lane: "right" },
+  { id: "team", scene: "07", name: "The Council", short: "Council", zone: 2, lane: "right" },
+  { id: "harbor", scene: "08", name: "Final Harbor", short: "Harbor", zone: 2, lane: "right" },
 ];
 
 /**

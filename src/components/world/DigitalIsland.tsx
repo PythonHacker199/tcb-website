@@ -142,25 +142,6 @@ function Pavilion() {
   );
 }
 
-function StarCrystal() {
-  const ref = useRef<THREE.Mesh>(null);
-  useFrame(() => {
-    if (ref.current) ref.current.rotation.y = SHARED.uTime.value * 0.5 * SHARED.uMotion.value;
-  });
-  return (
-    <group>
-      <mesh position-y={1.2}>
-        <cylinderGeometry args={[1.4, 1.8, 1.6, 6]} />
-        <meshStandardMaterial {...STRUCT} color={PAL.cobalt2} />
-      </mesh>
-      <mesh ref={ref} position-y={4.4}>
-        <icosahedronGeometry args={[1.7, 0]} />
-        <meshStandardMaterial color={PAL.ice2} emissive={PAL.ice} emissiveIntensity={0.55} flatShading roughness={0.2} metalness={0.1} />
-      </mesh>
-    </group>
-  );
-}
-
 function Crown() {
   return (
     <group>
@@ -214,12 +195,11 @@ const LANDMARKS: (() => ReactNode)[] = [
   () => <Gate />,
   () => <Arches />,
   () => <Pavilion />,
-  () => <StarCrystal />,
   () => <Crown />,
   () => <Lighthouse />,
 ];
 /** Where each landmark's beacon sits. */
-const BEACON_Y = [9, 5.6, 4.4, 10.6, 3.4, 5.4, 7.2, 12, 9.4];
+const BEACON_Y = [9, 5.6, 4.4, 10.6, 3.4, 5.4, 12, 9.4];
 
 function Island({ index }: { index: number }) {
   const isl = ISLANDS[index];

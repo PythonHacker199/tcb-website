@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Events Grand Prix has the screen. The 3D world, the voyage charts, the rail and the pill all
  * read that state; nothing else measures the scroll.
  *
- * It also owns the scene timelines: one ScrollTrigger per scene (nine in all) that plays that
+ * It also owns the scene timelines: one ScrollTrigger per scene (eight in all) that plays that
  * section's editorial entrance once, and the Awakening intro once the loader is gone.
  */
 export default function VoyageController() {
