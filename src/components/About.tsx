@@ -10,7 +10,7 @@ export default function About({ stats }: { stats: Stat[] }) {
   return (
     <section id="about" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow="Sector 02 · Community Planet"
+        eyebrow="Scene 03 · Community Harbor"
         cmd="whoami"
         title={
           <>
@@ -34,6 +34,19 @@ export default function About({ stats }: { stats: Stat[] }) {
           </Reveal>
         ))}
       </div>
+
+      <Reveal delay={0.2}>
+        <a
+          href="/about"
+          data-magnetic
+          className="group mt-10 inline-flex min-h-11 items-center gap-3 rounded-full border border-white/15 bg-white/5 py-3 pl-5 pr-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:bg-accent/15"
+        >
+          Read our origin story
+          <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </Reveal>
     </section>
   );
 }

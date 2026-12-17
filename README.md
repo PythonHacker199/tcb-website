@@ -8,16 +8,20 @@ The 3D website of The CodeBreakers (TCB) club, with Byte, our mascot, as the gui
 
 - **Intro loader** drawn in code: a tour of the club's teams that ends with Byte waving.
 - **Hero** with a 3D Byte that follows your pointer (click him).
-- **The universe**: one continuous WebGL space scene sits behind the whole page, drawn to look like real space rather than neon: a Milky Way with dust lanes, faint nebulae, true-colour stars, meteors and tumbling asteroids. Scrolling flies the camera past one real-looking world per section (Earth and its Moon, Mars, Saturn, a cratered moon, Jupiter, Neptune, Venus and Earth again as home), all procedural and lit by one sun, with drifting clouds, flowing gas bands and orbiting moons. Under reduced motion it only redraws on scroll.
-- **Byte's starship**: on wide screens it flies a single route down the page margins, stopping at one planet per section. On narrower screens it rides a slim rail on the right edge. A pill at the bottom shows the current planet and jumps between them.
-- **Tech Constellation**: the eight domains as small realistic planets; click one to land and see its stack.
-- **Events Grand Prix**: Byte parks the starship, takes the wheel of an F1 car and drives a 3D lap, with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview, click to jump to it.
-- **History**, **Leaderboard** and **Team** sections, a `Ctrl K` command palette, and two themes (Teal and Ink + gold).
+- **The Digital Odyssey**: one persistent WebGL world sits behind the whole page: a low-poly digital ocean under a night sky. Byte's pirate ship sails an S-shaped route across three zones (Open Ocean, Citadel Approach, Inner Citadel) and docks at a harbour island for each of the nine scenes, while a cobalt citadel rises out of the sea. The world is never recreated; one controller (GSAP ScrollTrigger + Lenis) drives it, with no scroll-jacking. Under reduced motion it only redraws on scroll, and without WebGL a static ocean backdrop takes its place.
+- **Voyage chart**: the route as an interactive map (Scene 02, plus the pill at the bottom of the screen and a vertical rail on narrower screens) that jumps to any harbour.
+- **Technology Citadel**: the eight domains as towers; hovering one lights its tower in the 3D citadel. Click one to step inside and see its stack.
+- **Events Grand Prix**: Byte moors the ship, takes the wheel of an F1 car and drives a 3D lap, with every club event as a checkpoint. Hover a checkpoint on the HUD for a preview, click to jump to it.
+- **The Council** (team), with three views:
+  - **Architecture**: the camera of the same 3D world tours the citadel; pick a department to light its part of the building (spire, towers, hall, harbour) and see who works there.
+  - **Gallery**: every member as a floating 3D glass card, by core team, executives and members, with department filters; drag to orbit, click to flip, arrow keys to move. Phones and tablets get a swipe stack, reduced motion a static grid.
+  - **Directory**: search, group tabs, every past session and the full profile with achievements.
+- **History**, **Leaderboard**, a `Ctrl K` command palette, and two themes (Night and Dusk).
 - **Admin panel** at `/admin` for editing members, events, achievements and photos.
 
 ## Tech
 
-Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, Motion, React Three Fiber + drei (three.js) and Lenis smooth scroll. Content and photos are stored in Vercel Blob.
+Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, Motion, GSAP + ScrollTrigger, React Three Fiber + drei (three.js) and Lenis smooth scroll. Type: Syne, Space Grotesk and Manrope. Content and photos are stored in Vercel Blob.
 
 ## Run it locally
 

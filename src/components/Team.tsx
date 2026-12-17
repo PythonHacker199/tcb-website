@@ -9,11 +9,23 @@ import { OPEN_MEMBER, scrollToId } from "@/lib/scroll";
 import Avatar from "./ui/Avatar";
 import { IconGitHub, IconLinkedIn } from "./ui/Icons";
 import SectionHeading from "./ui/SectionHeading";
+import dynamic from "next/dynamic";
+
+// The two exhibition views load on demand; the Directory (below) is the original team UI.
+const GalleryView = dynamic(() => import("./council/GalleryView"), { ssr: false, loading: () => <div className="h-[600px]" /> });
+const ArchitectureView = dynamic(() => import("./council/ArchitectureView"), { ssr: false, loading: () => <div className="h-[600px]" /> });
+
+type View = "architecture" | "gallery" | "directory";
+const VIEWS: { id: View; label: string; hint: string }[] = [
+  { id: "architecture", label: "Architecture", hint: "Walk the citadel floor by floor" },
+  { id: "gallery", label: "Gallery", hint: "Every member as a floating card" },
+  { id: "directory", label: "Directory", hint: "Search, filter and every past session" },
+];
 
 function roleColor(role: string) {
   if (/president/i.test(role)) return "#d9b26b";
-  if (/co-lead/i.test(role)) return "#5aa7c2";
-  if (/lead/i.test(role)) return "#13cdce";
+  if (/co-lead/i.test(role)) return "#b3a4db";
+  if (/lead/i.test(role)) return "#3b7be3";
   return "#a0a8ae";
 }
 
@@ -69,7 +81,7 @@ function MemberCard({ m, i, wins, onOpen }: { m: Member; i: number; wins: number
         <Avatar name={m.name} src={m.photo} className="aspect-[4/5] w-full text-2xl" rounded="rounded-[18px]" />
         <div
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: "radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgb(19 205 206 / 0.12), transparent 50%)" }}
+          style={{ background: "radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgb(59 123 227 / 0.12), transparent 50%)" }}
         />
         <div className="absolute inset-x-2.5 bottom-2.5 rounded-b-[18px] bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3.5 pb-3.5 pt-14">
           <div className="text-[15px] font-semibold leading-tight">{m.name}</div>
@@ -189,6 +201,7 @@ export default function Team({
   const group = groups.includes(pick) ? pick : groups[0] ?? "core";
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<Member | null>(null);
+  const [view, setView] = useState<View>("gallery");
 
   // The command palette asks for a member by id: show their session and group, then open the card.
   useEffect(() => {
@@ -198,6 +211,7 @@ export default function Team({
       setSession(m.session);
       setGroup(m.group);
       setQ("");
+      setView("directory");
       scrollToId("team");
       setOpen(m);
     };
@@ -212,7 +226,7 @@ export default function Team({
   return (
     <section id="team" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow={isCurrent ? `Sector 07 · Crew Station · ${session}` : `Sector 07 · Alumni · ${session}`}
+        eyebrow={isCurrent ? `Scene 07 · The Council · ${session}` : `Scene 07 · The Council · Alumni ${session}`}
         cmd="ls ./team --all-sessions"
         title={
           <>
@@ -222,6 +236,48 @@ export default function Team({
         sub="Leads, executives and members who keep TCB running, plus every crew that came before. Open a card to see their achievements."
       />
 
+      {/* the exhibition switch: one roster, three ways in */}
+      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="council-views" role="tablist" aria-label="How to view the team">
+          {VIEWS.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              role="tab"
+              id={`council-tab-${v.id}`}
+              aria-selected={view === v.id}
+              aria-controls="council-view"
+              onClick={() => setView(v.id)}
+              className="council-view-tab"
+            >
+              {view === v.id && <motion.span layoutId="council-view" className="council-view-on" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+              <span className="relative block">{v.label}</span>
+              <span className="relative block text-[10px] font-normal normal-case tracking-normal opacity-70">{v.hint}</span>
+            </button>
+          ))}
+        </div>
+        {view !== "directory" && sessions.length > 1 && (
+          <div className="flex items-center gap-1 self-start rounded-full border border-white/10 bg-white/[0.03] p-1 md:self-auto" role="group" aria-label="Session">
+            {sessions.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={session === s}
+                onClick={() => setSession(s)}
+                className={`rounded-full px-3 py-1.5 font-mono text-xs transition ${session === s ? "bg-azure text-accent" : "text-muted hover:text-ink"}`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div id="council-view" role="tabpanel" aria-labelledby={`council-tab-${view}`}>
+      {view === "architecture" && <ArchitectureView key={session} members={inSession} onProfile={setOpen} />}
+      {view === "gallery" && <GalleryView key={session} members={inSession} onProfile={setOpen} />}
+      {view === "directory" && (
+      <>
       <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {!q &&
@@ -299,6 +355,9 @@ export default function Team({
         </AnimatePresence>
       </motion.div>
       {list.length === 0 && <p className="mt-6 text-center text-sm text-subtle">No one matches “{q}”.</p>}
+      </>
+      )}
+      </div>
 
       <AnimatePresence>
         {open && <MemberModal m={open} items={achievementsOf(open.name, achievements)} current={currentSession} onClose={() => setOpen(null)} />}

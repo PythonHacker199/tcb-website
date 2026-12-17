@@ -139,13 +139,13 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
           <div className="mx-auto max-w-7xl">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-gradient-to-r from-transparent to-accent" />
-              <span className="eyebrow">Sector 04 · Events Grand Prix</span>
+              <span className="eyebrow">Scene 05 · Event Harbor</span>
             </div>
             <h2 className="section-title mt-3 text-4xl text-gradient-soft sm:text-5xl md:text-6xl">
               Every event. <span className="text-gradient">One lap.</span>
             </h2>
             <p className="mt-2 hidden max-w-md text-sm text-muted sm:block">
-              Byte parks the starship and takes the wheel here. Scroll to drive through every TCB checkpoint since 2024; hover a
+              Byte moors the ship and takes the wheel here. Scroll to drive through every TCB checkpoint since 2024; hover a
               checkpoint below for a preview, click to jump.
             </p>
           </div>
@@ -212,14 +212,14 @@ export default function RaceTimeline({ events: source }: { events: ClubEvent[] }
               <path d={map.d} fill="none" stroke="url(#mm)" strokeWidth={1.4} strokeLinejoin="round" />
               <defs>
                 <linearGradient id="mm" x1="0" x2="1">
-                  <stop offset="0" stopColor="#13cdce" />
-                  <stop offset="1" stopColor="#0b5b7e" />
+                  <stop offset="0" stopColor="#3b7be3" />
+                  <stop offset="1" stopColor="#1e3a8a" />
                 </linearGradient>
               </defs>
               {map.gates.map((g, i) => (
                 <circle key={i} cx={g.x} cy={g.y} r={1.8} fill={g.color} opacity={i <= cp ? 1 : 0.35} />
               ))}
-              <circle ref={dot} r={2.6} fill="#fff" stroke="#13cdce" strokeWidth={1.2} />
+              <circle ref={dot} r={2.6} fill="#fff" stroke="#3b7be3" strokeWidth={1.2} />
             </svg>
           </div>
         )}

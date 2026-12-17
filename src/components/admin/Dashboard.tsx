@@ -242,7 +242,7 @@ function AchievementsPanel({ achievements, members, notify }: { achievements: Ac
         <Search value={q} onChange={setQ} placeholder="Search name, title or org" />
         <Chips value={cat} onChange={setCat} options={[{ value: "all", label: "All" }, ...categoryOptions]} />
       </Toolbar>
-      <p className="mb-3 text-xs text-subtle">{list.length} entries · feeds the Leaderboard section</p>
+      <p className="mb-3 text-xs text-subtle">{list.length} entries · shown on the Team cards</p>
       <div className="space-y-2">
         {list.length === 0 && <Empty>No achievements in this category yet.</Empty>}
         {list.map((a) => (

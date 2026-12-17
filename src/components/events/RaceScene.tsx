@@ -20,7 +20,7 @@ const glow = (hex: string, k = 2) => new THREE.MeshBasicMaterial({ color: new TH
 
 /** Pill-shaped text label drawn to a canvas, used as a camera-facing sprite. */
 function makeLabel(index: string, title: string, year: string, color: string) {
-  const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-jetbrains").trim() || "monospace";
+  const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-jakarta").trim() || "monospace";
   const c = document.createElement("canvas");
   const g = c.getContext("2d")!;
   const font = `600 44px ${fam}, monospace`;
@@ -113,8 +113,8 @@ function Track({ curve }: { curve: THREE.CatmullRomCurve3 }) {
       <instancedMesh ref={dashes} args={[undefined, undefined, dashCount]} material={glow("#ffffff", 0.45)}>
         <boxGeometry args={[0.1, 0.01, 1.2]} />
       </instancedMesh>
-      <mesh geometry={edgeL} material={glow("#13cdce", 1.5)} />
-      <mesh geometry={edgeR} material={glow("#1d7f9c", 1.4)} />
+      <mesh geometry={edgeL} material={glow("#3b7be3", 1.5)} />
+      <mesh geometry={edgeR} material={glow("#2b54b8", 1.4)} />
     </group>
   );
 }
@@ -233,7 +233,7 @@ function Towers({ curve }: { curve: THREE.CatmullRomCurve3 }) {
 
   useLayoutEffect(() => {
     const o = new THREE.Object3D();
-    const cols = ["#13cdce", "#1d7f9c", "#9fb8c2"].map((c) => new THREE.Color(c).multiplyScalar(1.2));
+    const cols = ["#3b7be3", "#2b54b8", "#b4c4e4"].map((c) => new THREE.Color(c).multiplyScalar(1.2));
     items.forEach((it, i) => {
       o.position.set(it.x, it.h / 2, it.z);
       o.scale.set(it.w, it.h, it.w);
@@ -385,7 +385,7 @@ export default function RaceScene({
   }, [curve]);
 
   // Match the page background in either theme so the track melts into the page.
-  const bg = useCssColor("--color-canvas", "#121212");
+  const bg = useCssColor("--color-canvas", "#091026");
 
   return (
     <Canvas
@@ -398,7 +398,7 @@ export default function RaceScene({
       <fog attach="fog" args={[bg, 45, 150]} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[20, 40, 10]} intensity={1.4} color="#e3eef2" />
-      <hemisphereLight args={["#0b5b7e", bg, 0.6]} />
+      <hemisphereLight args={["#1e3a8a", bg, 0.6]} />
 
       <Stars radius={180} depth={60} count={2500} factor={5} saturation={0} fade speed={0.6} />
       <Grid

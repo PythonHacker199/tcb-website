@@ -19,12 +19,12 @@ export default function ThemeToggle({ className = "", withLabel = false }: { cla
         <span
           className="absolute inset-0 rounded-full transition-transform duration-500"
           style={{
-            background: "conic-gradient(from 225deg, #13cdce 0 50%, #c9a86a 50% 100%)",
+            background: "conic-gradient(from 225deg, #3b7be3 0 50%, #b3a4db 50% 100%)",
             transform: theme === "ink" ? "rotate(180deg)" : "rotate(0deg)",
           }}
         />
         <span className="absolute inset-[3px] rounded-full bg-canvas" />
-        <span className="relative h-1.5 w-1.5 rounded-full" style={{ background: theme === "ink" ? "#c9a86a" : "#13cdce" }} />
+        <span className="relative h-1.5 w-1.5 rounded-full" style={{ background: theme === "ink" ? "#b3a4db" : "#3b7be3" }} />
       </span>
       {withLabel && <span>Theme: {theme === "ink" ? "Ink & Gold" : "Azure"}</span>}
     </button>

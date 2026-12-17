@@ -57,7 +57,7 @@ function GlassBits() {
       <Float speed={2} rotationIntensity={1.6} floatIntensity={1}>
         <mesh position={wide ? [1.6, 2.2, -5] : [-1.6, -0.2, -5]}>
           <octahedronGeometry args={[0.38]} />
-          {glass("#5aa7c2")}
+          {glass("#b3a4db")}
         </mesh>
       </Float>
     </group>
@@ -80,15 +80,15 @@ export default function HeroScene({
     >
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 5, 6]} intensity={2.2} />
-      <pointLight position={[-4, 1.5, 3]} color="#13cdce" intensity={28} distance={14} />
-      <pointLight position={[5, -1, 2]} color="#1d7f9c" intensity={40} distance={14} />
+      <pointLight position={[-4, 1.5, 3]} color="#3b7be3" intensity={28} distance={14} />
+      <pointLight position={[5, -1, 2]} color="#2b54b8" intensity={40} distance={14} />
       <pointLight position={[0, 4, -3]} color="#ffffff" intensity={12} distance={12} />
 
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 4, 5]} scale={[10, 2, 1]} />
-        <Lightformer form="rect" intensity={2} color="#13cdce" position={[-6, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
-        <Lightformer form="rect" intensity={2} color="#0b5b7e" position={[6, 0, 1]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} />
-        <Lightformer form="ring" intensity={2} color="#13cdce" position={[0, -3, -4]} scale={3} />
+        <Lightformer form="rect" intensity={2} color="#3b7be3" position={[-6, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
+        <Lightformer form="rect" intensity={2} color="#1e3a8a" position={[6, 0, 1]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} />
+        <Lightformer form="ring" intensity={2} color="#3b7be3" position={[0, -3, -4]} scale={3} />
       </Environment>
 
       <GlassBits />
@@ -98,9 +98,9 @@ export default function HeroScene({
           <Mascot pointer={pointer} onPoke={onPoke} />
         </Float>
         <ContactShadows position={[0, -2.16, 0]} opacity={0.55} scale={5} blur={2.6} far={3} color="#000000" />
-        <Sparkles count={40} scale={[4, 4, 2]} size={2.5} speed={0.35} color="#13cdce" opacity={0.55} />
+        <Sparkles count={40} scale={[4, 4, 2]} size={2.5} speed={0.35} color="#3b7be3" opacity={0.55} />
       </Stage>
-      <Sparkles count={60} scale={[16, 8, 6]} position={[0, 0, -3]} size={1.6} speed={0.2} color="#9fb8c2" opacity={0.35} />
+      <Sparkles count={60} scale={[16, 8, 6]} position={[0, 0, -3]} size={1.6} speed={0.2} color="#b4c4e4" opacity={0.35} />
     </Canvas>
   );
 }

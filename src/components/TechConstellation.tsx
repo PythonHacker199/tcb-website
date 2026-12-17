@@ -4,16 +4,41 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { domains, site, type Domain } from "@/data/site";
 import { scrollToId } from "@/lib/scroll";
+import { journey } from "@/lib/voyage";
 import { DomainIcon, IconArrow, IconClose } from "./ui/Icons";
 import Reveal, { spot } from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
-import PlanetGlyph, { DOMAIN_GLYPHS } from "./universe/PlanetGlyph";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * A small world for one domain: a realistic planet (each domain its own: Earth, Saturn, Neptune
- * and so on), with the domain's icon hovering above as a hologram.
+ * One domain's tower of the citadel: a faceted cobalt tower with a lit seam and a crystal, the
+ * same shape as the eight towers of the 3D citadel, with the domain's icon above as a hologram.
+ * Each tower is a little taller or shorter, like its twin in the 3D ring.
+ */
+function TowerGlyph({ index }: { index: number }) {
+  const h = 34 + ((index * 5) % 3) * 6; // matches the 3D ring's three heights
+  const top = 96 - h;
+  return (
+    <g>
+      <ellipse cx="80" cy="97" rx="30" ry="6" className="fill-accent/10" />
+      {/* foundation */}
+      <path d="M58 98 L64 91 H96 L102 98 Z" className="fill-azure" />
+      {/* lit face and shadow face */}
+      <path d={`M66 91 L70 ${top} H80 L80 91 Z`} className="fill-azure-2" />
+      <path d={`M80 91 L80 ${top} H90 L94 91 Z`} className="fill-azure" />
+      {/* seam */}
+      <path d={`M80 91 V${top}`} className="stroke-accent" strokeWidth="1.2" />
+      <path d={`M68 ${top + h * 0.45} H92`} className="stroke-accent/50" strokeWidth="1" />
+      {/* crystal */}
+      <path d={`M80 ${top - 16} L86 ${top - 6} L80 ${top + 1} L74 ${top - 6} Z`} className="fill-highlight transition-[fill] duration-500 group-hover:fill-ice" />
+    </g>
+  );
+}
+
+/**
+ * A domain card's picture: its tower of the citadel, with the domain's icon hovering above as a
+ * hologram.
  */
 function Isle({ d, big = false }: { d: Domain; big?: boolean }) {
   return (
@@ -21,11 +46,10 @@ function Isle({ d, big = false }: { d: Domain; big?: boolean }) {
       <svg viewBox="0 0 160 110" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
         {/* soft halo + signal pulse */}
         <circle cx="80" cy="74" r="38" className="fill-ink/[0.04] transition-opacity duration-500 group-hover:fill-ink/[0.08]" />
-        <circle cx="80" cy="74" r="34" className="voyage-ripple fill-none stroke-ink/15" strokeWidth="1" />
-        {/* light beam from the planet to the hologram */}
+        {/* light beam from the tower to the hologram */}
         <path d="M70 52 L58 22 H102 L90 52 Z" className="fill-accent/[0.05] transition-opacity duration-500 group-hover:fill-accent/[0.1]" />
         <g className="origin-[80px_74px] transition-transform duration-700 group-hover:scale-[1.06]">
-          <PlanetGlyph kind={DOMAIN_GLYPHS[domains.indexOf(d)] ?? "moon"} cx={80} cy={74} r={24} />
+          <TowerGlyph index={domains.indexOf(d)} />
         </g>
         {/* hologram disc */}
         <ellipse
@@ -88,7 +112,7 @@ function DomainPanel({ d, index, onClose }: { d: Domain; index: number; onClose:
           ref={close}
           type="button"
           onClick={onClose}
-          aria-label="Close planet"
+          aria-label="Close domain"
           className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-muted transition-colors hover:text-ink"
         >
           <IconClose />
@@ -98,7 +122,7 @@ function DomainPanel({ d, index, onClose }: { d: Domain; index: number; onClose:
         </div>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4 }}>
           <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
-            Planet {String(index + 1).padStart(2, "0")} of {domains.length} · {d.kind === "tech" ? "Tech wing" : "Non-tech wing"}
+            Tower {String(index + 1).padStart(2, "0")} of {domains.length} · {d.kind === "tech" ? "Tech wing" : "Non-tech wing"}
           </p>
           <h3 id="isle-title" className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             {d.title}
@@ -130,7 +154,10 @@ function DomainPanel({ d, index, onClose }: { d: Domain; index: number; onClose:
   );
 }
 
-/** Section 03: the club's domains as a constellation of small worlds. Click one to land on it. */
+/**
+ * Scene 04, the Technology Citadel: the club's eight domains as the eight towers of the citadel.
+ * Hovering or focusing a domain lights its tower in the 3D citadel; click one to step inside.
+ */
 export default function TechConstellation() {
   const [kind, setKind] = useState<"all" | "tech" | "non-tech">("all");
   const [open, setOpen] = useState<Domain | null>(null);
@@ -141,14 +168,14 @@ export default function TechConstellation() {
     <section id="domains" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <div className="flex flex-col items-start justify-between gap-x-6 md:flex-row md:items-end">
         <SectionHeading
-          eyebrow="Sector 03 · Tech Constellation"
+          eyebrow="Scene 04 · Technology Citadel"
           cmd="ls ./domains"
           title={
             <>
-              Find your <span className="text-gradient">planet.</span>
+              Find your <span className="text-gradient">tower.</span>
             </>
           }
-          sub="Eight domains, four tech and four non-tech. Hover a planet to look closer, click to land."
+          sub="Eight domains, four tech and four non-tech: the eight towers of the citadel. Hover one to light it up, click to step inside."
         />
         <Reveal className="mb-10 md:mb-16">
           <div className="glass flex rounded-full p-1 text-sm" role="group" aria-label="Filter domains">
@@ -191,6 +218,10 @@ export default function TechConstellation() {
                 type="button"
                 onClick={() => setOpen(d)}
                 onPointerMove={spot}
+                onPointerEnter={() => (journey.domain = domains.indexOf(d))}
+                onPointerLeave={() => (journey.domain = -1)}
+                onFocus={() => (journey.domain = domains.indexOf(d))}
+                onBlur={() => (journey.domain = -1)}
                 aria-haspopup="dialog"
                 className="glass spotlight group relative flex h-full w-full flex-col rounded-3xl p-5 text-left transition-[translate] duration-300 hover:-translate-y-1"
               >
@@ -204,7 +235,7 @@ export default function TechConstellation() {
                   ))}
                 </span>
                 <span className="mt-auto flex items-center gap-1.5 pt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent/80 transition-colors group-hover:text-accent">
-                  Land here <IconArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  Step inside <IconArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </motion.button>
             </motion.li>

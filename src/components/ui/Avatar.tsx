@@ -3,11 +3,11 @@
 import { useState } from "react";
 
 const palettes = [
-  ["#0b5b7e", "#02364f"],
-  ["#13cdce", "#0b5b7e"],
-  ["#02364f", "#0e9c9d"],
-  ["#1d7f9c", "#02364f"],
-  ["#0e9c9d", "#02364f"],
+  ["#1e3a8a", "#101b3d"],
+  ["#3b7be3", "#1e3a8a"],
+  ["#101b3d", "#2b54b8"],
+  ["#2b54b8", "#101b3d"],
+  ["#2b54b8", "#101b3d"],
 ];
 
 export function hashName(name: string) {
