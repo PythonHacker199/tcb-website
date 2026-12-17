@@ -44,7 +44,7 @@ export const domains: Domain[] = [
     blurb: "Ship fast, responsive products with the tools real teams use, from first commit to production deploy.",
     stack: ["React", "Next.js", "Tailwind", "Node"],
     icon: "web",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
   {
     title: "Competitive Programming",
@@ -52,7 +52,7 @@ export const domains: Domain[] = [
     blurb: "Timed contests and hand-picked problems that sharpen logic, speed and problem-solving instinct.",
     stack: ["C++", "DSA", "Codeforces", "LeetCode"],
     icon: "cp",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
   {
     title: "Machine Learning",
@@ -60,7 +60,7 @@ export const domains: Domain[] = [
     blurb: "Hands-on projects with real data: explore, model and watch machines learn from experience.",
     stack: ["Python", "PyTorch", "TensorFlow", "GenAI"],
     icon: "ml",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
   {
     title: "Blockchain",
@@ -68,7 +68,7 @@ export const domains: Domain[] = [
     blurb: "Smart contracts, dApps and the cryptography that builds trust across open networks.",
     stack: ["Solidity", "Web3", "Rust"],
     icon: "chain",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
   {
     title: "Graphics & Design",
@@ -76,7 +76,7 @@ export const domains: Domain[] = [
     blurb: "Posters, brand systems and UI that make every TCB event impossible to scroll past.",
     stack: ["Figma", "Illustrator", "Blender"],
     icon: "design",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
   {
     title: "Content",
@@ -84,7 +84,7 @@ export const domains: Domain[] = [
     blurb: "Words that ship: scripts, captions, blogs and the story behind every build.",
     stack: ["Copy", "Scripts", "Blogs"],
     icon: "content",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
   {
     title: "Events",
@@ -92,7 +92,7 @@ export const domains: Domain[] = [
     blurb: "From hackathons with 800+ people to carnival game zones, we run the show end to end.",
     stack: ["Ops", "Logistics", "Hosting"],
     icon: "events",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
   {
     title: "Socials & Publicity",
@@ -100,7 +100,7 @@ export const domains: Domain[] = [
     blurb: "Reels, campaigns and outreach that bring the whole campus to our doors.",
     stack: ["Reels", "Campaigns", "Outreach"],
     icon: "social",
-    accent: "#13cdce",
+    accent: "#3b7be3",
   },
 ];
 

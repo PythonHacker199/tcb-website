@@ -69,7 +69,7 @@ export default function History({ tenures }: { tenures: Tenure[] }) {
     <section id="history" className="relative overflow-hidden py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Sector 05 · Archive Nebula"
+          eyebrow="Scene 06 · Living Archive"
           cmd="git log --graph --tags"
           title={
             <>

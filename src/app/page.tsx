@@ -13,7 +13,8 @@ import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Team from "@/components/Team";
 import TechConstellation from "@/components/TechConstellation";
-import VoyageRoute from "@/components/voyage/VoyageRoute";
+import Voyage from "@/components/Voyage";
+import VoyageController from "@/components/voyage/VoyageController";
 import { getContent } from "@/lib/content/get";
 
 export default async function Home() {
@@ -28,10 +29,11 @@ export default async function Home() {
       <CommandPalette members={members} events={events} currentSession={session} />
       <Backdrop />
       <Nav />
-      <VoyageRoute />
+      <VoyageController />
       <main>
         <Hero session={session} />
         <Marquee />
+        <Voyage />
         <About stats={settings.stats} />
         <TechConstellation />
         <RaceTimeline events={events} />

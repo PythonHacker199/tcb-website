@@ -138,4 +138,4 @@ export const tenurePending = (t: Tenure) => !t.president && !t.vicePresident;
 export const checkpointU = (i: number, n: number) => 0.1 + (i * 0.8) / Math.max(n - 1, 1);
 
 /** Events Grand Prix colours: past events in brand cyan, upcoming ones in a calmer steel blue. */
-export const eventColor = (upcoming?: boolean) => (upcoming ? "#5aa7c2" : "#13cdce");
+export const eventColor = (upcoming?: boolean) => (upcoming ? "#b3a4db" : "#3b7be3");

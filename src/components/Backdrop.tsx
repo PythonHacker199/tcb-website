@@ -1,17 +1,28 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const TORCH = 640; // diameter of the light, px (matches .page-torch)
 
-/** The 3D universe is client-only WebGL, loaded after the page so it never blocks the first paint. */
-const SpaceScene = dynamic(() => import("./universe/SpaceScene"), { ssr: false });
+/** The persistent 3D world is client-only WebGL, loaded after the page so it never blocks the first paint. */
+const PersistentWorld = dynamic(() => import("./world/PersistentWorld"), { ssr: false });
+
+/** Can this browser draw the world? (Checked once; no WebGL means the CSS ocean stays.) */
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 /**
- * Fixed background for the whole page: the 3D universe (a starfield, nebula and one planet per
- * section that the camera flies through as you scroll). Under it, a CSS star dust and the brand's
- * azure glow blobs stand in until WebGL is up, or for good where it is not available. Plus a "torch"
+ * Fixed background for the whole page: the persistent world of the Digital Odyssey (the ocean,
+ * the route, the citadel, the islands and the one ship), created once and kept for the whole
+ * visit. Under it, a CSS night ocean stands in until WebGL is up, or for good where it is not
+ * available. Plus a "torch"
  * that follows the cursor and shows a faint code/grid texture hidden in the dark. The torch
  * flares up while you scroll. On touch screens it sits mid-screen and only shows while
  * scrolling. Everything moves with transforms only, so it stays cheap.
@@ -19,7 +30,13 @@ const SpaceScene = dynamic(() => import("./universe/SpaceScene"), { ssr: false }
 export default function Backdrop() {
   const torch = useRef<HTMLDivElement>(null);
   const texture = useRef<HTMLDivElement>(null);
-  const blobs = useRef<HTMLDivElement>(null);
+  const [webgl, setWebgl] = useState(false);
+
+  useEffect(() => {
+    // Client-only capability check; the CSS ocean is the server render and the fallback.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setWebgl(hasWebGL());
+  }, []);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -70,9 +87,6 @@ export default function Backdrop() {
         const base = fine && hasPointer ? 0.55 : 0;
         t.style.opacity = String(Math.min(base + speed * 1.2, 1));
       }
-      if (blobs.current && !reduce) {
-        blobs.current.style.transform = `translate3d(0, ${-sy * 0.05}px, 0)`;
-      }
       raf = requestAnimationFrame(loop);
     };
 
@@ -88,15 +102,8 @@ export default function Backdrop() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-20 overflow-hidden" aria-hidden>
-      <div ref={blobs} className="absolute inset-x-0 top-0 h-[300vh]">
-        <div className="absolute -left-48 -top-48 h-[680px] w-[680px] rounded-full bg-azure/45 blur-[150px]" />
-        <div className="absolute -right-48 top-[35vh] h-[520px] w-[520px] rounded-full bg-azure/30 blur-[150px]" />
-        <div className="absolute left-1/3 top-[90vh] h-[480px] w-[480px] rounded-full bg-highlight/[0.05] blur-[160px]" />
-        <div className="absolute -left-40 top-[150vh] h-[560px] w-[560px] rounded-full bg-azure-2/25 blur-[150px]" />
-        <div className="absolute -right-40 top-[210vh] h-[520px] w-[520px] rounded-full bg-azure/35 blur-[150px]" />
-      </div>
-      <div className="space-fallback absolute inset-0 opacity-60" />
-      <SpaceScene />
+      <div className="ocean-fallback absolute inset-0" />
+      {webgl && <PersistentWorld />}
       <div ref={torch} className="page-torch absolute left-0 top-0 overflow-hidden opacity-0" style={{ transformOrigin: "50% 50%" }}>
         <div ref={texture} className="page-torch-texture absolute left-0 top-0" style={{ transformOrigin: "0 0" }} />
       </div>

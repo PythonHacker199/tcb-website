@@ -12,7 +12,7 @@ const socials = [
 export default function Footer({ session }: { session: string }) {
   return (
     <footer className="relative mt-10 overflow-hidden">
-      {/* Mission Control: the journey ends at the call to action */}
+      {/* Final Harbor: the voyage ends at the call to action */}
       <div aria-hidden className="pointer-events-none mx-auto mb-10 h-px max-w-5xl bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div id="harbor" className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
@@ -34,7 +34,7 @@ export default function Footer({ session }: { session: string }) {
                 />
               ))}
             </svg>
-            <span className="eyebrow">Sector 08 · Mission Control</span>
+            <span className="eyebrow">Scene 09 · Final Harbor</span>
             <span className="chip ml-2 hidden sm:inline-flex">$ git checkout -b you</span>
             <TorchTitle className="section-title mx-auto mt-4 max-w-3xl text-4xl sm:text-6xl">
               Ready to break some <span className="text-gradient">code?</span>

@@ -8,7 +8,7 @@ export type Theme = "azure" | "ink";
 /** Also read by the boot script in app/layout.tsx; keep the two in sync. */
 export const THEME_KEY = "tcb-theme";
 const THEME_EVENT = "tcb:theme";
-const META_COLOR: Record<Theme, string> = { azure: "#121212", ink: "#0d1624" };
+const META_COLOR: Record<Theme, string> = { azure: "#091026", ink: "#161c35" };
 
 function readTheme(): Theme {
   return document.documentElement.dataset.theme === "ink" ? "ink" : "azure";

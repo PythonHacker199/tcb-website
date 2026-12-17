@@ -13,8 +13,8 @@ const FLOOR = 228;
 const INK = "#1b1b22";
 const SKIN = { light: "#f1c9a5", tan: "#d9a27e", brown: "#b97a56", deep: "#8d5a3b" };
 const C = {
-  cyan: "#13cdce",
-  gold: "#c9a86a",
+  cyan: "#3b7be3",
+  gold: "#b3a4db",
   red: "#d6453d",
   navy: "#1b2a55",
   f1red: "#c8102e",

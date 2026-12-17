@@ -80,7 +80,7 @@ function Spotlight({ row, rank, photo, delay }: { row: Row; rank: number; photo?
       <div className="relative shrink-0">
         <Avatar name={row.name} src={photo} className={`h-14 w-14 text-[10px] ${first ? "sm:h-24 sm:w-24" : "sm:h-20 sm:w-20"} sm:text-xs`} rounded="rounded-full" />
         <span
-          className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-surface font-display text-xs font-bold text-[#121212] sm:h-8 sm:w-8 sm:text-sm"
+          className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full border-2 border-surface font-display text-xs font-bold text-[#091026] sm:h-8 sm:w-8 sm:text-sm"
           style={{ background: c }}
         >
           {rank}
@@ -201,7 +201,7 @@ export default function Leaderboard({ achievements, members }: { achievements: A
   return (
     <section id="leaderboard" className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8 md:py-36">
       <SectionHeading
-        eyebrow="Sector 06 · Hall of Stars"
+        eyebrow="Scene 07 · Hall of Stars"
         cmd="sort --by=wins --desc"
         align="center"
         title={
@@ -223,7 +223,7 @@ export default function Leaderboard({ achievements, members }: { achievements: A
                 setTab(t.id);
                 setOpen(null);
               }}
-              className={`relative shrink-0 rounded-full px-4 py-1.5 transition-colors ${tab === t.id ? "text-[#04191f]" : "text-muted hover:text-ink"}`}
+              className={`relative shrink-0 rounded-full px-4 py-1.5 transition-colors ${tab === t.id ? "text-[#091026]" : "text-muted hover:text-ink"}`}
             >
               {tab === t.id && <motion.span layoutId="lb-pill" className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
               <span className="relative">

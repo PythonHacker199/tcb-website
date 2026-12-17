@@ -154,7 +154,7 @@ export default function Loader() {
                 className="relative aspect-[16/9] w-full overflow-hidden rounded-[26px] border border-white/12 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]"
                 style={{
                   background:
-                    "radial-gradient(110% 80% at 50% 100%, rgb(19 205 206 / 0.2), transparent 60%), radial-gradient(80% 70% at 50% 0%, rgb(19 205 206 / 0.07), transparent 70%), linear-gradient(180deg, #0f1b26, #0b141d)",
+                    "radial-gradient(110% 80% at 50% 100%, rgb(59 123 227 / 0.2), transparent 60%), radial-gradient(80% 70% at 50% 0%, rgb(59 123 227 / 0.07), transparent 70%), linear-gradient(180deg, #0f1b26, #0b141d)",
                 }}
               >
                 <svg viewBox="0 0 480 270" className="absolute inset-0 h-full w-full" aria-hidden>
